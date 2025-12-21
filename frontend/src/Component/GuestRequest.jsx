@@ -41,7 +41,7 @@ const GuestRequest = ({ house, onClose, apiUrl }) => {
       });
 
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:5000/api/guest/request`, {
+      const response = await fetch(`https://guest-io-2.onrender.com/api/guest/request`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

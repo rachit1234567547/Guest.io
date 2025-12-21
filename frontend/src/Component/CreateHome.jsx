@@ -106,7 +106,7 @@ const CreateHome = () => {
       const token = localStorage.getItem("token");
       console.log("Submitting house data:", formData);
       const res = await fetch(
-        "http://localhost:5000/api/guest/request/createHouse",
+        "https://guest-io-2.onrender.com/api/guest/request/createHouse",
         {
           method: "POST",
           headers: {

@@ -12,7 +12,7 @@ const Profile = () => {
         const token = localStorage.getItem("token");
         const userEmail = localStorage.getItem("userEmail");
 
-        const res = await fetch(`http://localhost:5000/api/auth/profile?email=${encodeURIComponent(userEmail)}`, {
+        const res = await fetch(`https://guest-io-2.onrender.com/api/auth/profile?email=${encodeURIComponent(userEmail)}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

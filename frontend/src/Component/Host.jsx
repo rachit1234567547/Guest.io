@@ -12,7 +12,7 @@ const Host = () => {
       const userEmail = localStorage.getItem("userEmail");
       try {
         const res = await fetch(
-          `http://localhost:5000/api/host/request?ownerEmail=${encodeURIComponent(
+          `https://guest-io-2.onrender.com/api/host/request?ownerEmail=${encodeURIComponent(
             userEmail
           )}`,
           {
@@ -39,7 +39,7 @@ const Host = () => {
     // Implement profile viewing logic here
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch(`http://localhost:5000/api/host/guestProfile?guestEmail=${encodeURIComponent(guestEmail)}`, {
+      const res = await fetch(`https://guest-io-2.onrender.com/api/host/guestProfile?guestEmail=${encodeURIComponent(guestEmail)}`, {
         headers: {
           Authorization: token,
         },
@@ -56,7 +56,7 @@ const Host = () => {
   const acceptRequest = async(guestEmail) => {
     // Implement accept request logic here
     try {
-      const res = await fetch("http://localhost:5000/api/host/approval", {
+      const res = await fetch("https://guest-io-2.onrender.com/api/host/approval", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -76,7 +76,7 @@ const Host = () => {
   const rejectRequest = async(guestEmail) => {
     // Implement reject request logic here
      try {
-      const res = await fetch("http://localhost:5000/api/host/approval", {
+      const res = await fetch("https://guest-io-2.onrender.com/api/host/approval", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

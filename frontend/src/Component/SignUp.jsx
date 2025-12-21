@@ -40,7 +40,7 @@ function SignUp() {
       return;
     }
     try {
-      const response = await fetch("http://localhost:5000/api/auth/register", {
+      const response = await fetch("https://guest-io-2.onrender.com/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name,mobile,email,adhar,passport, password }),
@@ -59,7 +59,7 @@ function SignUp() {
   const verifyMobileNumber = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch(`http://localhost:5000/api/auth/verify_email`, {
+      const response = await fetch(`https://guest-io-2.onrender.com/api/auth/verify_email`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email,OTP }),
@@ -78,7 +78,7 @@ function SignUp() {
   const sendOTP = async () => {
     try {
       console.log("Sending OTP to:", email);
-      const response = await fetch(`http://localhost:5000/api/auth/sendOTP?email=${email}`, {
+      const response = await fetch(`https://guest-io-2.onrender.com/api/auth/sendOTP?email=${email}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" }
       });

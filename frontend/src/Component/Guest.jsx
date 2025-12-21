@@ -11,7 +11,7 @@ const Guest = ({ apiUrl }) => {
     const fetchData = async () => {
       try {
         const token = localStorage.getItem("token");
-         const res = await fetch("http://localhost:5000/api/auth/houses", {
+         const res = await fetch("https://guest-io-2.onrender.com/api/auth/houses", {
           headers: {
             Authorization: token,
           },
