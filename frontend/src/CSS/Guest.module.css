@@ -1,0 +1,184 @@
+/* Reset body spacing */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Main Container */
+.container {
+  padding: 2rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Grid Layout → 2 cards per row */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  justify-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* Floating Add Home Button */
+.AddHomeButton {
+  position: relative;
+  width: 100%;
+  height: 0;
+}
+
+.AddHomeButton .btn1 {
+  position: fixed;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  font-size: 15px;
+  color: white;
+  background-color: rgb(45, 45, 74);
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+/* Card */
+.card {
+  margin: 0;
+  padding: 20px;
+  width: 600px;
+  height: 540px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+
+  /* Animation */
+  opacity: 0;
+  animation: fadeUp 0.9s ease-out forwards;
+}
+
+/* Hover effect */
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+/* Title */
+.title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 5rem 0 0.3rem 1.5rem;
+  color: white;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Address Section */
+.AddressSection {
+  margin: 0 0 0.5rem 1.5rem;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+  text-align: left;
+}
+
+/* Overlay Containers */
+.overlay1 {
+  margin-left: 20px;
+}
+
+.overlay2 {
+  margin-left: 100px;
+  padding: 15px;
+  color: white;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Sections inside overlay */
+.section {
+  padding: 0.4rem 1rem;
+}
+
+.sectionTitle {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.list {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.list li {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+/* Stagger animation (cards enter one by one) */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Tablet → 1 card per row */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .card {
+    width: 95%;
+    height: auto;
+    flex-direction: column;
+  }
+
+  .title {
+    font-size: 1.2rem;
+    margin-left: 0.5rem;
+  }
+
+  .AddressSection {
+    margin-left: 0.5rem;
+  }
+
+  .overlay2 {
+    margin: 0.3rem;
+    padding: 8px;
+  }
+
+  .list li {
+    font-size: 0.85rem;
+  }
+}
+
+/* Keyframes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

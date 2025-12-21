@@ -1,0 +1,28 @@
+.header {
+  border-bottom: 1px solid #e5e7eb;
+ 
+}
+
+.logo {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 2.2rem;
+  color: #fafafa; 
+  font-size: 50px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  text-rendering: geometricPrecision;
+}
+
+.navLink {
+  font-weight: 500;
+  color: #000000;
+}
+
+.navLinkActive {
+  color: #000000 !important;
+  font-weight: 700;
+}
+
+.authButtons button {
+  min-width: 90px;
+}

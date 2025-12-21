@@ -1,0 +1,91 @@
+.profileContainer {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profileCard {
+  background: linear-gradient(135deg, #032a50, #6dd5fa, #0b2856);
+  color: white;
+  padding: 30px;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: fadeUp 0.6s ease;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  margin-bottom: 15px;
+}
+
+.name {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.email {
+  font-size: 14px;
+  color: #e2e8f0;
+  margin-bottom: 20px;
+}
+
+.info {
+  text-align: left;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.label {
+  font-weight: 600;
+  margin-right: 6px;
+  color: #facc15;
+}
+
+.value {
+  color: #f8fafc;
+}
+
+.loading {
+  text-align: center;
+  font-size: 18px;
+  color: #2563eb;
+}
+
+.error {
+  text-align: center;
+  color: #ef4444;
+  font-size: 16px;
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .profileCard {
+    padding: 20px;
+  }
+
+  .name {
+    font-size: 20px;
+  }
+}

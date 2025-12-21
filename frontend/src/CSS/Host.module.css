@@ -1,0 +1,259 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  max-width: 1300px;
+  margin: auto;
+  color: #fafafa;
+}
+
+/* ================= GRID ================= */
+.subContainer2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cards desktop */
+  gap: 24px;
+  padding: 10px;
+}
+
+/* ================= TITLE ================= */
+.title {
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 5px 1px 4px rgba(10, 0, 0, 0.4);
+  font-size: 50px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.empty {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 18px;
+}
+
+/* ================= REQUEST CARD ================= */
+.requestCard {
+  background: linear-gradient(135deg, #032a50, #6dd5fa, #0b2856);
+  border-radius: 14px;
+  padding: 18px 22px;
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+
+  color: white;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+
+  /* Animation */
+  opacity: 0;
+  transform: translateY(30px);
+  animation: cardFadeUp 0.8s ease forwards;
+}
+
+.requestCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ================= STAGGER EFFECT ================= */
+.requestCard:nth-child(1) { animation-delay: 0.1s; }
+.requestCard:nth-child(2) { animation-delay: 0.2s; }
+.requestCard:nth-child(3) { animation-delay: 0.3s; }
+.requestCard:nth-child(4) { animation-delay: 0.4s; }
+.requestCard:nth-child(5) { animation-delay: 0.5s; }
+
+/* ================= INFO ================= */
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.label {
+  font-weight: 600;
+  color: #020617;
+}
+
+.value {
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #e2e8f0;
+}
+
+/* ================= SELFIE ================= */
+.selfieImage {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  margin: auto;
+}
+
+/* ================= STATUS ================= */
+.status {
+  margin-top: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pending { color: #facc15; }
+.approved { color: #22c55e; }
+.rejected { color: #ef4444; }
+
+/* ================= BUTTONS ================= */
+.buttonGroup {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.profileBtn,
+.acceptBtn,
+.rejectBtn {
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.profileBtn {
+  background-color: #2563eb;
+  color: white;
+}
+.profileBtn:hover {
+  background-color: #1d4ed8;
+  transform: scale(1.05);
+}
+
+.acceptBtn {
+  background-color: #22c55e;
+  color: white;
+}
+.acceptBtn:hover {
+  background-color: #16a34a;
+  transform: scale(1.05);
+}
+
+.rejectBtn {
+  background-color: #ef4444;
+  color: white;
+}
+.rejectBtn:hover {
+  background-color: #dc2626;
+  transform: scale(1.05);
+}
+
+/* ================= PROFILE MODAL ================= */
+.profileCard {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  background: linear-gradient(135deg, #69b0c2, #8fd3f4);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+
+  animation: fadeIn 0.35s ease-in-out;
+}
+
+.profileTitle {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 700;
+}
+.trackbtn {
+  top: 14px;
+  left: 16px;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 4px 10px;
+  background: rgb(1, 15, 91);
+  margin-top: 10px;
+  margin-left: 40%;
+  width: 100px;
+  height: 40px;
+  color: white;
+  text-align: center;
+  border: 1px solid #2563eb;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 4px 10px;
+  background: white;
+  border: 1px solid #2563eb;
+}
+
+.closeBtn:hover {
+  transform: scale(1.15);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -58%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .subContainer2 {
+    grid-template-columns: repeat(2, 1fr); /* tablet */
+  }
+}
+
+@media (max-width: 640px) {
+  .subContainer2 {
+    grid-template-columns: 1fr; /* mobile */
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}

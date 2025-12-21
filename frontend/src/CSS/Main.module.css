@@ -1,0 +1,34 @@
+.container {
+  min-height: 80vh;
+}
+
+.heading {
+  font-weight: 700;
+}
+
+.description {
+  max-width: 650px;
+}
+.imageWrapper {
+  margin-top: 3rem;
+  animation: fadeUp 1s ease-out forwards;
+}
+
+.heroImage {
+  width: 600px;
+  height: 500px;
+  object-fit: cover;
+  animation: fadeUp 1.2s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
